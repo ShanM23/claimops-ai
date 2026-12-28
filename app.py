@@ -7,6 +7,7 @@ from pathlib import Path
 from src.data_cleaning import clean_claims
 from src.data_processing import SELECTED_COLUMNS
 from src.reporting import generate_exception_report
+from src.ai_insights import generate_ai_insights
 
 from src.analytics import (
     calculate_kpis,
@@ -561,8 +562,125 @@ st.download_button(
     disabled=review_queue.empty
 )
 
+
 st.divider()
 
+
+# AI-assisted operational insights
+st.header("AI-Assisted Operational Insights")
+
+st.write(
+    "Generate an operational summary and recommended "
+    "review actions based on the current claims dataset "
+    "and monitoring thresholds."
+)
+
+st.caption(
+    "Claim metrics are calculated using Python. "
+    "A local AI model assists with selecting review "
+    "recommendations, with a rule-based fallback "
+    "when the AI service is unavailable."
+)
+
+
+# Prepare operational metrics
+ai_metrics = {
+    "total_claims": len(filtered_df),
+    "flagged_claims": exception_kpis["flagged_claims"],
+    "total_exceptions": exception_kpis["total_exceptions"],
+    "high_priority_claims": exception_kpis["high_priority_claims"]
+}
+
+
+# Count exceptions by type
+ai_exception_counts = (
+    exceptions["exceptionType"]
+    .value_counts()
+    .to_dict()
+)
+
+
+# Identify the current analysis context
+ai_context = (
+    int(pd.util.hash_pandas_object(
+        filtered_df, index=True
+    ).sum()),
+    len(filtered_df),
+    high_payment_threshold,
+    opening_days_threshold
+)
+
+
+# Clear outdated insights when the analysis changes
+if st.session_state.get("ai_context") != ai_context:
+
+    st.session_state.pop("ai_result", None)
+    st.session_state["ai_context"] = ai_context
+
+
+# Generate insights only when requested
+if st.button(
+    "Generate Operational Insights",
+    type="primary",
+    disabled=filtered_df.empty
+):
+
+    with st.spinner("Generating operational insights..."):
+
+        st.session_state["ai_result"] = generate_ai_insights(
+            ai_metrics,
+            ai_exception_counts
+        )
+
+
+# Display generated insights
+if "ai_result" in st.session_state:
+
+    ai_result = st.session_state["ai_result"]
+
+    st.subheader("Executive Summary")
+
+    st.write(ai_result["summary"])
+
+    st.subheader("Recommended Review Actions")
+
+    for action in ai_result["actions"]:
+
+        st.markdown(f"- {action}")
+
+    if ai_result["source"] == "AI-assisted (Ollama)":
+
+        st.success(
+            "Recommendation source: AI-assisted (Ollama)"
+        )
+
+    else:
+
+        st.info(
+            "Recommendation source: Rule-based fallback"
+        )
+
+else:
+
+    st.info(
+        "Select Generate Operational Insights to "
+        "analyze the current claims selection."
+    )
+
+
+st.caption(
+    "Insights reflect the dashboard filters and monitoring "
+    "thresholds, not the additional exception review queue filters."
+)
+
+st.caption(
+    "Operational decision-support only. All recommendations "
+    "require human review and do not establish fraud, "
+    "policy violations, or claims eligibility."
+)
+
+
+st.divider()
 
 st.caption(
     "Demonstration project using public FEMA NFIP "
