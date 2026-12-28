@@ -116,49 +116,49 @@ The application uses a modular Python architecture that separates data processin
 ### Application Architecture
 
 ```mermaid
-flowchart TD
-    A[FEMA NFIP Claims Dataset] --> C[Data Preparation]
-    B[Compatible CSV Upload] --> C
+graph TD
+    A["FEMA NFIP Claims Dataset"] --> C["Data Preparation"]
+    B["Compatible CSV Upload"] --> C
 
-    C --> D[Data Cleaning and Validation]
-    D --> E[Dashboard Filters]
+    C --> D["Data Cleaning and Validation"]
+    D --> E["Dashboard Filters"]
 
-    E --> F[Claims Analytics]
-    E --> G[Operational Exception Monitoring]
+    E --> F["Claims Analytics"]
+    E --> G["Operational Exception Monitoring"]
 
-    F --> H[Interactive KPIs and Visualizations]
-    G --> I[Prioritized Exception Review Queue]
-    I --> J[Downloadable CSV Report]
+    F --> H["Interactive KPIs and Visualizations"]
+    G --> I["Prioritized Exception Review Queue"]
+    I --> J["Downloadable CSV Report"]
 
-    F --> K[Operational Metrics and Statistics]
+    F --> K["Operational Metrics and Statistics"]
     G --> K
 
-    K --> L{AI Service Available?}
+    K --> L{"AI Service Available?"}
 
-    L -->|Yes| M[Ollama - Llama 3.2 1B]
-    L -->|No| N[Rule-Based Fallback]
+    L -->|Yes| M["Ollama - Llama 3.2 1B"]
+    L -->|No| N["Rule-Based Fallback"]
 
-    M --> O[Recommended Review Actions]
+    M --> O["Recommended Review Actions"]
     N --> O
 
-    K --> P[Executive Summary]
-    P --> Q[Human Operational Review]
+    K --> P["Executive Summary"]
+    P --> Q["Human Operational Review"]
     O --> Q
     J --> Q
 
-    classDef source fill:#475569,color:#fff,stroke:#334155
-    classDef processing fill:#2563eb,color:#fff,stroke:#1d4ed8
-    classDef analytics fill:#0d9488,color:#fff,stroke:#0f766e
-    classDef monitoring fill:#d97706,color:#fff,stroke:#b45309
-    classDef ai fill:#7c3aed,color:#fff,stroke:#6d28d9
-    classDef output fill:#166534,color:#fff,stroke:#14532d
+    classDef source fill:#475569,color:#ffffff,stroke:#334155;
+    classDef processing fill:#2563eb,color:#ffffff,stroke:#1d4ed8;
+    classDef analytics fill:#0d9488,color:#ffffff,stroke:#0f766e;
+    classDef monitoring fill:#d97706,color:#ffffff,stroke:#b45309;
+    classDef aiLayer fill:#7c3aed,color:#ffffff,stroke:#6d28d9;
+    classDef output fill:#166534,color:#ffffff,stroke:#14532d;
 
-    class A,B source
-    class C,D,E processing
-    class F,H,K analytics
-    class G,I,J monitoring
-    class L,M,N ai
-    class O,P,Q output
+    class A,B source;
+    class C,D,E processing;
+    class F,H,K analytics;
+    class G,I,J monitoring;
+    class L,M,N aiLayer;
+    class O,P,Q output;
 ```
 
 The architecture separates deterministic data processing and analytical calculations from AI-assisted recommendation selection. This supports consistent operational metrics, application reliability, and human oversight.
