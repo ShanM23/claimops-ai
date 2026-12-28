@@ -1,3 +1,4 @@
+import pandas as pd
 
 def generate_exception_report(exceptions):
     """Prepare exception records for CSV export."""
@@ -23,7 +24,7 @@ def generate_exception_report(exceptions):
 
     for column in monetary_columns:
         report[column] = report[column].map(
-            lambda value: f"{value:.2f}" if value == value else ""
+             lambda value: f"{value:.2f}" if pd.notna(value) else ""
         )
 
     return report.to_csv(index=False).encode("utf-8")
