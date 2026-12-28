@@ -13,6 +13,17 @@ def generate_exception_report(exceptions):
         "daysToRecentPayment": "Days to Recent Payment",
         "exceptionType": "Exception Type",
         "reviewPriority": "Review Priority"
-    })
+    }).copy()
+
+    # Format monetary values for professional reporting
+    monetary_columns = [
+        "Total Recorded Payment",
+        "Total Coverage"
+    ]
+
+    for column in monetary_columns:
+        report[column] = report[column].map(
+            lambda value: f"{value:.2f}" if value == value else ""
+        )
 
     return report.to_csv(index=False).encode("utf-8")
