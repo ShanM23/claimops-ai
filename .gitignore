@@ -237,3 +237,6 @@ data/processed/
 # Local AI development tools
 .agents/
 .claude/
+
+# macOS system files
+.DS_Store
