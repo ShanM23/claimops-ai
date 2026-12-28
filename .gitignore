@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Virtual environment
+.venv/
+
+# Large insurance datasets
+data/raw/
+data/processed/
+
+# Environment variables and API keys
+.env
+.streamlit/secrets.toml
+
+# Local AI development tools
+.agents/
+.claude/
