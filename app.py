@@ -238,7 +238,7 @@ with left:
             "claim_count": "Claims Records"
         }
     )
-
+    volume_chart.update_xaxes(type="category")
     st.plotly_chart(
         volume_chart,
         use_container_width=True
@@ -256,7 +256,7 @@ with right:
             "total_payments": "Recorded Payments ($)"
         }
     )
-
+    payment_chart.update_xaxes(type="category")
     st.plotly_chart(
         payment_chart,
         use_container_width=True

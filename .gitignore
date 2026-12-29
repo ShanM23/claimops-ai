@@ -240,3 +240,6 @@ data/processed/
 
 # macOS system files
 .DS_Store
+
+# Temporary functional testing datasets
+data/test/

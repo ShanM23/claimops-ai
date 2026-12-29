@@ -165,12 +165,17 @@ The architecture separates deterministic data processing and analytical calculat
 
 ### Repository Structure
 
-```text
+```
 claimops-ai/
 ├── app.py
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
+├── assets/
+│   └── screenshots/
+├── data/
+│   ├── raw/
+│   └── processed/
 └── src/
     ├── __init__.py
     ├── data_processing.py
@@ -368,7 +373,47 @@ ollama pull llama3.2:1b
 Ensure the Ollama service is running before generating AI-assisted recommendations.
 
 The application can generate rule-based recommendations without Ollama.
+### Prepare the Demonstration Dataset
 
+The raw and processed datasets are excluded from version
+control due to their file sizes.
+
+1. Visit the [OpenFEMA NFIP Redacted Claims V3 dataset](https://www.fema.gov/openfema-data-page/fima-nfip-redacted-claims-v3).
+2. Download the complete CSV dataset.
+3. Create a `data/raw/` directory in the project root.
+4. Place the downloaded CSV in that directory and rename
+   it to `NfipClaimsV3 (1).csv`.
+
+The expected raw dataset location is:
+
+```text
+data/raw/NfipClaimsV3 (1).csv
+```
+
+From the project root, run the data extraction script:
+
+```bash
+python src/data_processing.py
+```
+
+The extraction script:
+
+- Processes the source dataset in chunks of 100,000 records.
+- Selects 23 relevant insurance claims attributes.
+- Filters Florida claims records from 2020 through 2025.
+- Automatically creates the processed data directory.
+- Displays extraction progress and final record counts.
+
+The resulting demonstration dataset is saved to:
+
+```text
+data/processed/florida_claims.csv
+```
+
+The original dataset is not modified during extraction.
+
+Record counts and calculated metrics may vary as FEMA
+updates the source dataset.
 ### Launch the Application
 
 After preparing the required dataset:
