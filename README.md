@@ -18,6 +18,14 @@ The application transforms historical claims data into actionable operational in
 
 The project uses publicly available FEMA National Flood Insurance Program (NFIP) redacted claims data to demonstrate how analytics, automation, and artificial intelligence can support insurance operations.
 
+## Product Demonstration
+
+Watch a full walkthrough of ClaimOps AI, showcasing interactive claims analytics, geographic validation, automated exception monitoring, configurable thresholds, prioritized review queues, CSV reporting, and AI-assisted operational insights with a rule-based fallback mechanism.
+
+[▶ Watch the ClaimOps AI Product Demonstration](https://www.loom.com/share/1f88ac4b611547eebfcc3cbe47ce39a7)
+
+**Additional Functionality:** The application also supports uploading compatible claims datasets in CSV format, with built-in validation to verify that required data fields are available before processing. This feature enables the application to be reused with compatible datasets beyond the default FEMA NFIP demonstration dataset.
+
 ### Dataset at a Glance
 
 | Metric | Value |
